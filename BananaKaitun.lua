@@ -4652,6 +4652,18 @@ if true then
                   end
                 end
 
+                -- Final fallback: some Blox Fruits UI versions move the tracked quest labels
+                -- outside the legacy Main.Quest / TrackedQuestFrame hierarchy.
+                for _, descendant in ipairs(playerGui:GetDescendants()) do
+                  local candidateText = readLabelText(descendant)
+                  if candidateText and (candidateText:lower():find("defeat", 1, true) or candidateText:lower():find("kill", 1, true)) then
+                    local mobName = extractMobName(candidateText)
+                    if mobName then
+                      return mobName, candidateText
+                    end
+                  end
+                end
+
                 return nil, nil
               end
 
